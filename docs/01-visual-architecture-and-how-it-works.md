@@ -4,11 +4,9 @@ This guide explains **ESV Stack** (`EvalGrid`, `SchemaPulse`, `VeriLoop`) using 
 
 ---
 
-## 1. The ELK-Style Analogy
+## 1. Modular Multi-Service Design
 
-People say "the **ELK Stack**" when talking about **Elasticsearch**, **Logstash**, and **Kibana** — even though each tool is its own open-source repository and can be deployed without the other two.
-
-**ESV Stack** follows the exact same philosophy for reliable AI systems:
+**ESV Stack** keeps three focused responsibilities in separate open-source repositories so each tool can be deployed, scaled, or reused alone while still snapping together cleanly:
 
 | Letter | Microservice | Everyday Analogy | Core Responsibility |
 |---|---|---|---|
