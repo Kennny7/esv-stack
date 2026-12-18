@@ -6,7 +6,7 @@ Welcome to the documentation hub for **ESV Stack** (`EvalGrid` + `SchemaPulse` +
 
 | Guide | Best For | What You Learn |
 |---|---|---|
-| [01 — Visual Architecture & How It Works](01-visual-architecture-and-how-it-works.md) | Everyone (start here) | ELK-style separation, plain-English mental model, closed-loop diagrams, port map, and standalone vs connected modes. |
+| [01 — Visual Architecture & How It Works](01-visual-architecture-and-how-it-works.md) | Everyone (start here) | Modular multi-service design, plain-English mental model, closed-loop diagrams, port map, and standalone vs connected modes. |
 | [02 — Live Demo Playbook](02-live-demo-playbook.md) | Presenters & Evaluators | Step-by-step 8-Act walkthrough across terminal runner, Swagger UI, and Angular dashboards. |
 | [03 — Audience Q&A Handbook](03-audience-qa-handbook.md) | Presenters & Reviewers | 20 common technical and non-technical questions with 15-second answers and live proofs. |
 | [04 — Repeatable Demo & Reset Guide](04-repeatable-demo-and-reset-guide.md) | Repeat Demos & Workshops | Exact state mutations per Act, how to run fresh variations, and soft/hard/Milvus resets. |
