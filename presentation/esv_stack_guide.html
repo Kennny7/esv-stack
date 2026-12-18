@@ -125,7 +125,7 @@
   <div class="hero">
     <div class="eyebrow">Open-Source AI Reliability Stack &bull; MIT License</div>
     <h1>ESV Stack: Visual Field Guide</h1>
-    <p class="subtitle">EvalGrid + SchemaPulse + VeriLoop &mdash; Three standalone microservices modeled like the ELK Stack, working independently or in one closed loop.</p>
+    <p class="subtitle">EvalGrid + SchemaPulse + VeriLoop &mdash; Three standalone microservices working independently or together in one closed loop.</p>
   </div>
 
   <div class="grid3">
@@ -310,7 +310,7 @@ git clone https://github.com/&lt;owner&gt;/esv-stack.git &amp;&amp; cd esv-stack
   <h2>7. Audience &amp; Reviewer Q&amp;A Cheat Sheet</h2>
   <table>
     <tr><th style="width:26%">Question</th><th style="width:46%">15-Second Answer</th><th style="width:28%">Where to Show Proof</th></tr>
-    <tr><td><b>Why 3 separate repos?</b></td><td>Mirrors the ELK Stack: separate teams own QA evals, DB safety, and RAG runtime. Each installs and scales alone.</td><td>Acts 1&ndash;3 + 3 standalone GitHub repos</td></tr>
+    <tr><td><b>Why 3 separate repos?</b></td><td>Separate teams own QA evals, DB safety, and RAG runtime. Each installs, scales, and runs alone.</td><td>Acts 1&ndash;3 + 3 standalone GitHub repos</td></tr>
     <tr><td><b>What if one service dies?</b></td><td>Short timeouts + graceful degradation. VeriLoop falls back to local stores if SchemaPulse or EvalGrid are offline.</td><td>Stop a companion; <code>/query</code> still succeeds</td></tr>
     <tr><td><b>Why not let LLMs query Postgres directly?</b></td><td>Cryptic column names cause hallucinated SQL, cross-tenant/PII leaks, and heavy unbounded scans locking production.</td><td>Act 2 (<code>DROP TABLE</code>) &amp; Act 6 (<code>tax_ref_no</code>)</td></tr>
     <tr><td><b>How is tenant isolation enforced?</b></td><td>Defense in depth: <code>sqlglot</code> AST rewriting injects <code>WHERE tenant_id</code> + <code>LIMIT</code>, backed by Postgres RLS in Docker.</td><td><code>POST /tenants/verify-isolation</code></td></tr>
