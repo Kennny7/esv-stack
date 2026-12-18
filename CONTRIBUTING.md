@@ -4,7 +4,7 @@ Thank you for your interest in contributing to **ESV Stack** (`esv-stack`), the 
 
 ## Where to Open Changes
 
-Because ESV Stack follows a modular multi-repository design (similar to the ELK Stack), choose the repository that owns the change:
+Because ESV Stack follows a modular multi-repository design, choose the repository that owns the change:
 
 | Change Type | Target Repository |
 |---|---|
