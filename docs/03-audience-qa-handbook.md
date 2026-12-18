@@ -7,7 +7,7 @@ Every answer uses the same presenter-friendly format: **Short Answer (15 seconds
 ## Category A: Architecture & Independence
 
 ### Q1: Why build three separate repositories instead of one monolith?
-- **Short answer:** Different teams own QA benchmarking, Postgres safety, and RAG execution — splitting them mirrors the ELK Stack so each service can be deployed, scaled, and reused independently.
+- **Short answer:** Different teams own QA benchmarking, Postgres safety, and RAG execution — keeping them separate lets each service be deployed, scaled, and reused independently.
 - **Plain explanation:** EvalGrid can evaluate *any* LLM app, SchemaPulse can shield *any* PostgreSQL database, and VeriLoop can answer questions over *any* knowledge base with or without the other two attached.
 - **Live proof:** Acts 1–3 of `scripts/run_full_demo.py`, plus each service's standalone `pytest` suite (`EvalGrid`: 5, `SchemaPulse`: 8, `VeriLoop`: 27).
 
@@ -24,7 +24,7 @@ Every answer uses the same presenter-friendly format: **Short Answer (15 seconds
 - **Plain explanation:** In zero-Docker local mode, only API ports `18000`, `28000`, and `38000` are needed (plus `14200`/`24200`/`34200` for Angular UIs).
 
 ### Q4: Why is this repo named `esv-stack`?
-- **Short answer:** **E**valGrid + **S**chemaPulse + **V**eriLoop — inspired by **ELK Stack** (Elasticsearch, Logstash, Kibana).
+- **Short answer:** **E**valGrid + **S**chemaPulse + **V**eriLoop — a shorthand name for the combined three-service reliability stack.
 - **Plain explanation:** Users looking for one of the tools can install only that repo; users wanting the combined reliability loop start here for diagrams, launch scripts, reset tooling, and the slide deck.
 
 ---
