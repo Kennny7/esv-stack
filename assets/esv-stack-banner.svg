@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="ESV Stack Banner: EvalGrid, SchemaPulse, VeriLoop">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#111C35"/>
+      <stop offset="100%" stop-color="#1B163A"/>
+    </linearGradient>
+    <linearGradient id="eg-b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="sp-b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="vl-b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <marker id="arr-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748B"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="260" rx="18" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Left Title Block -->
+  <text x="58" y="88" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.5" fill="#94A3B8">OPEN-SOURCE AI RELIABILITY STACK</text>
+  <text x="58" y="148" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#F8FAFC">ESV Stack</text>
+  <text x="58" y="186" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" fill="#CBD5E1">EvalGrid  +  SchemaPulse  +  VeriLoop</text>
+  <text x="58" y="218" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#94A3B8">Three standalone microservices. One closed-loop production platform.</text>
+
+  <!-- Right Triadic Flow Cards -->
+  <!-- Connectors -->
+  <path d="M 656 124 L 696 124" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <path d="M 852 124 L 892 124" stroke="#64748B" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <path d="M 970 182 Q 814 236 600 182" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arr-b)"/>
+  <text x="774" y="226" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94A3B8" letter-spacing="0.8">POLICY THRESHOLDS &amp; ASYNC TELEMETRY</text>
+
+  <!-- EvalGrid Card -->
+  <rect x="520" y="66" width="136" height="116" rx="14" fill="#0F172A" stroke="#2563EB" stroke-width="2"/>
+  <rect x="562" y="80" width="52" height="52" rx="12" fill="url(#eg-b)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(562,80) scale(0.8125)">
+    <rect x="14" y="14" width="14" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="36" y="14" width="14" height="14" rx="3"/>
+    <rect x="14" y="36" width="14" height="14" rx="3"/>
+    <rect x="36" y="36" width="14" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+    <path d="M18 21l2.8 2.8L25 18.8"/>
+    <path d="M39 45l3.5-5 3 3 2.5-4"/>
+  </g>
+  <text x="588" y="154" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">EvalGrid</text>
+  <text x="588" y="170" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#38BDF8">Benchmark &amp; Drift</text>
+
+  <!-- SchemaPulse Card -->
+  <rect x="706" y="66" width="146" height="116" rx="14" fill="#0F172A" stroke="#059669" stroke-width="2"/>
+  <rect x="753" y="80" width="52" height="52" rx="12" fill="url(#sp-b)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(753,80) scale(0.8125)">
+    <ellipse cx="32" cy="19" rx="15" ry="5.5" fill="#FFFFFF" fill-opacity="0.16"/>
+    <path d="M17 19v13c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V19"/>
+    <path d="M17 32v13c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V32"/>
+    <path d="M20 31.5h5.5l3-6 4.5 11.5 3-5.5H44"/>
+  </g>
+  <text x="779" y="154" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">SchemaPulse</text>
+  <text x="779" y="170" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#34D399">Postgres &amp; Sandbox</text>
+
+  <!-- VeriLoop Card -->
+  <rect x="902" y="66" width="140" height="116" rx="14" fill="#0F172A" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="946" y="80" width="52" height="52" rx="12" fill="url(#vl-b)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(946,80) scale(0.8125)">
+    <path d="M47 26a16 16 0 0 0-28.5-7"/>
+    <path d="M18 13v7h7"/>
+    <path d="M17 38a16 16 0 0 0 28.5 7"/>
+    <path d="M46 51v-7h-7"/>
+    <path d="M24 32.5l5.5 5.5L41 26.5"/>
+  </g>
+  <text x="972" y="154" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">VeriLoop</text>
+  <text x="972" y="170" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#A78BFA">RAG &amp; NLI Loop</text>
+</svg>

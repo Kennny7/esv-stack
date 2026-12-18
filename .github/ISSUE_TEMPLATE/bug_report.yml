@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a problem with ESV Stack scripts, diagrams, reset tooling, or cross-service setup.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the issue is inside a single microservice rather than the cross-service integration/demo layer, please report it in the owning repository (`evalgrid`, `schemapulse`, or `veriloop`).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Start/Stop Scripts
+        - Demo Runner (run_full_demo.py)
+        - Reset Tooling (reset_demo.py)
+        - Documentation / Diagrams
+        - Presentation Assets (PDF / PPTX)
+        - Cross-Service Integration
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, shell, Python/uv versions, backend mode (`local` or `production`), Milvus mode.
+      placeholder: |
+        - OS / Shell:
+        - Python / uv:
+        - Backend mode: local
+        - Milvus mode: off
+        - LLM backend (vLLM / llama.cpp / Ollama / offline):
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact commands run (redact secrets and private IPs).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs
+      render: text

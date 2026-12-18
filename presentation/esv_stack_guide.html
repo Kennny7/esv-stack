@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ESV Stack — Visual Architecture &amp; Field Guide</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    margin: 0;
+    line-height: 1.38;
+    font-size: 9.6pt;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .hero {
+    background: linear-gradient(125deg, #0b1120 0%, #111c35 58%, #1b163a 100%);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .eyebrow {
+    font-size: 7.4pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h1 { margin: 0 0 4px 0; font-size: 21pt; font-weight: 800; letter-spacing: -0.3px; }
+  .subtitle { color: #cbd5e1; font-size: 10pt; margin: 0; }
+  h2 {
+    font-size: 11.8pt;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 3px;
+    margin: 12px 0 7px 0;
+  }
+  h3 { font-size: 9.6pt; margin: 0 0 3px 0; color: #0f172a; }
+  .grid3 { display: flex; gap: 9px; margin-bottom: 10px; }
+  .card {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    border-top: 3.5px solid #334155;
+    border-radius: 7px;
+    padding: 9px 10px;
+    background: #f8fafc;
+  }
+  .card.eg { border-top-color: #2563eb; }
+  .card.sp { border-top-color: #059669; }
+  .card.vl { border-top-color: #7c3aed; }
+  .card-head { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+  .pill {
+    display: inline-block;
+    font-size: 7.1pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .pill.eg { background: #2563eb; }
+  .pill.sp { background: #059669; }
+  .pill.vl { background: #7c3aed; }
+  .card p { margin: 0 0 4px 0; font-size: 8.6pt; color: #334155; }
+  .meta { font-size: 7.8pt; color: #475569; font-family: Consolas, monospace; }
+  .diagram-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #ffffff;
+    margin-bottom: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-bottom: 8px; }
+  th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #f8fafc; font-weight: 600; font-size: 7.8pt; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout {
+    background: #eff6ff;
+    border-left: 3.5px solid #2563eb;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 8.5pt;
+    color: #1e3a8a;
+    margin: 7px 0;
+  }
+  .callout.green { background: #ecfdf5; border-left-color: #059669; color: #064e3b; }
+  .callout.violet { background: #f5f3ff; border-left-color: #7c3aed; color: #4c1d95; }
+  code {
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: 7.8pt;
+    background: #f1f5f9;
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 7.6pt;
+    overflow: hidden;
+    margin: 5px 0 8px 0;
+  }
+  .footer {
+    margin-top: 8px;
+    font-size: 7.5pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: OVERVIEW & CLOSED LOOP -->
+<div class="page">
+  <div class="hero">
+    <div class="eyebrow">Open-Source AI Reliability Stack &bull; MIT License</div>
+    <h1>ESV Stack: Visual Field Guide</h1>
+    <p class="subtitle">EvalGrid + SchemaPulse + VeriLoop &mdash; Three standalone microservices modeled like the ELK Stack, working independently or in one closed loop.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card eg">
+      <div class="card-head">
+        <svg width="24" height="24" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="15" y="15" width="13" height="13" rx="2"/><rect x="36" y="15" width="13" height="13" rx="2"/><rect x="15" y="36" width="13" height="13" rx="2"/><rect x="36" y="36" width="13" height="13" rx="2"/></g></svg>
+        <div><span class="pill eg">E &bull; EvalGrid</span><h3>Benchmark &amp; Drift</h3></div>
+      </div>
+      <p>Scores prompts, JSON schemas, faithfulness, TTFT, cost, and A/B win rates. Flags drift and pushes tightened thresholds downstream.</p>
+      <div class="meta">API :38000 | UI :34200</div>
+    </div>
+    <div class="card sp">
+      <div class="card-head">
+        <svg width="24" height="24" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#059669"/><g fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="20" rx="14" ry="5"/><path d="M18 20v12c0 2.8 6.3 5 14 5s14-2.2 14-5V20"/><path d="M18 32v12c0 2.8 6.3 5 14 5s14-2.2 14-5V32"/></g></svg>
+        <div><span class="pill sp">S &bull; SchemaPulse</span><h3>Postgres &amp; Sandbox</h3></div>
+      </div>
+      <p>Maps cryptic legacy tables to plain English, enforces tenant isolation via AST + RLS, checks zero-downtime DDL, and blocks unsafe SQL.</p>
+      <div class="meta">API :28000 | UI :24200</div>
+    </div>
+    <div class="card vl">
+      <div class="card-head">
+        <svg width="24" height="24" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#7c3aed"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M46 26a15 15 0 0 0-27-6"/><path d="M18 38a15 15 0 0 0 27 6"/><path d="M25 32.5l5 5 10-10"/></g></svg>
+        <div><span class="pill vl">V &bull; VeriLoop</span><h3>RAG &amp; NLI Loop</h3></div>
+      </div>
+      <p>Adapts retrieval by query length, verifies every sentence with NLI, retries via LangGraph when unsure, and emits async telemetry.</p>
+      <div class="meta">API :18000 | UI :14200</div>
+    </div>
+  </div>
+
+  <h2>1. Closed-Loop System Flow (7 Steps)</h2>
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+        </marker>
+        <marker id="arB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <!-- Nodes -->
+      <rect x="8" y="52" width="110" height="60" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+      <text x="63" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">User / App</text>
+      <text x="63" y="93" text-anchor="middle" font-size="8" fill="#475569">Tenant Query</text>
+
+      <rect x="162" y="42" width="165" height="80" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="244" y="65" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">VeriLoop (:18000)</text>
+      <text x="244" y="81" text-anchor="middle" font-size="8" fill="#4c1d95">Adaptive Top-K + BM25/SQL</text>
+      <text x="244" y="95" text-anchor="middle" font-size="8" fill="#4c1d95">NLI Claim Auditor + Retry</text>
+      <text x="244" y="109" text-anchor="middle" font-size="7.6" fill="#6d28d9">Rule Memory (SQLite/YB)</text>
+
+      <rect x="378" y="42" width="170" height="80" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="463" y="65" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">SchemaPulse (:28000)</text>
+      <text x="463" y="81" text-anchor="middle" font-size="8" fill="#065f46">Semantic Catalog + Joins</text>
+      <text x="463" y="95" text-anchor="middle" font-size="8" fill="#065f46">sqlglot AST Tenant Rewrite</text>
+      <text x="463" y="109" text-anchor="middle" font-size="7.6" fill="#059669">Blocks DDL / PII / Full Scans</text>
+
+      <rect x="590" y="42" width="142" height="80" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="661" y="65" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">EvalGrid (:38000)</text>
+      <text x="661" y="81" text-anchor="middle" font-size="8" fill="#1e3a8a">Faithfulness &amp; A/B Lab</text>
+      <text x="661" y="95" text-anchor="middle" font-size="8" fill="#1e3a8a">Z-Score Drift Monitor</text>
+      <text x="661" y="109" text-anchor="middle" font-size="7.6" fill="#2563eb">Synthetic Edge Cases</text>
+
+      <!-- Forward arrows -->
+      <line x1="118" y1="82" x2="160" y2="82" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+      <text x="139" y="75" text-anchor="middle" font-size="7.4" fill="#334155">ask</text>
+
+      <line x1="327" y1="70" x2="376" y2="70" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="351" y="64" text-anchor="middle" font-size="7.1" fill="#334155">1-2. SQL</text>
+
+      <line x1="378" y1="96" x2="329" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="353" y="108" text-anchor="middle" font-size="7.1" fill="#334155">3. Rows</text>
+
+      <!-- Async Telemetry curved bottom -->
+      <path d="M 244 122 Q 452 170 661 124" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arB)"/>
+      <text x="452" y="168" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">6. Async HTTP 202 Telemetry (zero added user latency)</text>
+
+      <!-- Policy Push curved top -->
+      <path d="M 661 42 Q 452 6 244 40" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arB)"/>
+      <text x="452" y="14" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">7. Policy Push: Tightened NLI Thresholds &amp; Failure Rules</text>
+    </svg>
+  </div>
+
+  <h2>2. Non-Overlapping Port Map &amp; Companion Repositories</h2>
+  <table>
+    <tr><th>Layer</th><th>VeriLoop (1xxxx)</th><th>SchemaPulse (2xxxx)</th><th>EvalGrid (3xxxx)</th></tr>
+    <tr><td><b>GitHub Repo</b></td><td>github.com/Kennny7/veriloop</td><td>github.com/Kennny7/schemapulse</td><td>github.com/Kennny7/evalgrid</td></tr>
+    <tr><td><b>FastAPI / Angular UI</b></td><td><code>18000</code> / <code>14200</code></td><td><code>28000</code> / <code>24200</code></td><td><code>38000</code> / <code>34200</code></td></tr>
+    <tr><td><b>Primary DB (Docker)</b></td><td>YugabyteDB <code>15435</code></td><td>Postgres+pgvector <code>25432</code></td><td>TimescaleDB PG16 <code>35432</code></td></tr>
+    <tr><td><b>Pooler / Cache / Queue</b></td><td>Redis <code>16379</code></td><td>PgBouncer <code>26432</code>, Redis <code>26379</code></td><td>PgBouncer <code>36432</code>, Redis <code>36379</code></td></tr>
+    <tr><td><b>Vector / Object Store</b></td><td>Milvus <code>19530</code>, MinIO <code>19000</code></td><td>Milvus <code>29530</code>, MinIO <code>29000</code></td><td>Milvus <code>39530</code>, MinIO <code>39000</code></td></tr>
+  </table>
+
+  <div class="callout">
+    <b>Zero-Docker Local Mode:</b> Every service starts cleanly without Docker using SQLite, local NumPy cosine vectors, and <code>./data/local_objects/</code>. Companion links are opt-in via environment variables and degrade gracefully when offline.
+  </div>
+
+  <h2>3. Quick Start (Portable Across Windows, macOS &amp; Linux)</h2>
+  <pre># Clone sibling repos side-by-side (zero hardcoded paths required)
+git clone https://github.com/&lt;owner&gt;/esv-stack.git &amp;&amp; cd esv-stack
+.\scripts\clone-stack.ps1          # Bash: ./scripts/clone-stack.sh
+.\scripts\start-demo.ps1 -WithUI   # Bash: ./scripts/start-demo.sh --with-ui
+..\EvalGrid\.venv\Scripts\python.exe .\scripts\run_full_demo.py --step
+.\scripts\reset-demo.ps1 -Mode soft   # Clean state before repeating the demo</pre>
+
+  <div class="footer"><span>ESV Stack &bull; Page 1 of 3</span><span>Overview &amp; Closed-Loop Architecture</span></div>
+</div>
+
+<!-- PAGE 2: LLM FAILOVER & 8-ACT DEMO -->
+<div class="page">
+  <h2>4. Ordered Multi-Endpoint LLM Failover Chain</h2>
+  <div class="diagram-box">
+    <svg width="100%" viewBox="0 0 740 78" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="af" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b"/>
+        </marker>
+      </defs>
+      <rect x="6" y="14" width="132" height="48" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="72" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Primary (vLLM)</text>
+      <text x="72" y="48" text-anchor="middle" font-size="7.5" fill="#334155">Exact served model id</text>
+
+      <line x1="138" y1="38" x2="162" y2="38" stroke="#64748b" stroke-width="1.6" marker-end="url(#af)"/>
+      <rect x="164" y="14" width="132" height="48" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+      <text x="230" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">Fallback 1</text>
+      <text x="230" y="48" text-anchor="middle" font-size="7.5" fill="#334155">llama.cpp (262K ctx)</text>
+
+      <line x1="296" y1="38" x2="320" y2="38" stroke="#64748b" stroke-width="1.6" marker-end="url(#af)"/>
+      <rect x="322" y="14" width="132" height="48" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="388" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#5b21b6">Fallback 2..N</text>
+      <text x="388" y="48" text-anchor="middle" font-size="7.5" fill="#334155">MoE / Long-Ctx Nodes</text>
+
+      <line x1="454" y1="38" x2="478" y2="38" stroke="#64748b" stroke-width="1.6" marker-end="url(#af)"/>
+      <rect x="480" y="14" width="118" height="48" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+      <text x="539" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Local Ollama</text>
+      <text x="539" y="48" text-anchor="middle" font-size="7.5" fill="#475569">127.0.0.1:11434/v1</text>
+
+      <line x1="598" y1="38" x2="622" y2="38" stroke="#64748b" stroke-width="1.6" marker-end="url(#af)"/>
+      <rect x="624" y="14" width="110" height="48" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="679" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Deterministic</text>
+      <text x="679" y="48" text-anchor="middle" font-size="7.5" fill="#7f1d1d">Zero-Crash Fallback</text>
+    </svg>
+  </div>
+  <div class="callout violet">
+    <b>Built-in Safeguards:</b> 60s circuit-breaker cooldown per failed node &bull; API key sent <i>only</i> to primary endpoint &bull; <code>reasoning_effort=none</code> prevents empty content on thinking models &bull; explicit A/B <code>model_override</code> stays pinned for fair benchmarking &bull; every switch logs <code>llm.adapted</code>.
+  </div>
+
+  <h2>5. The 8-Act Live Demonstration Flow</h2>
+  <table>
+    <tr><th>Act</th><th>Mode</th><th>What Runs</th><th>Proof Shown to Audience</th></tr>
+    <tr><td><b>1</b></td><td>Standalone (E)</td><td>EvalGrid scores grounded vs fake answer + optional A/B run</td><td>EvalGrid benchmarks any LLM independently.</td></tr>
+    <tr><td><b>2</b></td><td>Standalone (S)</td><td>SchemaPulse resolves cryptic tables, verifies isolation, blocks <code>DROP TABLE</code></td><td>Postgres is protected before queries execute.</td></tr>
+    <tr><td><b>3</b></td><td>Standalone (V)</td><td>VeriLoop widens short query + catches John Hopfield Chemistry contradiction</td><td>Adaptive RAG &amp; NLI work with zero companions.</td></tr>
+    <tr><td><b>4</b></td><td>Connected (E &rarr; V)</td><td>EvalGrid flags bad invoice SLA answer and pushes tightened policy</td><td>Benchmarks automatically harden live runtime rules.</td></tr>
+    <tr><td><b>5</b></td><td>Closed Loop (V &rarr; S &rarr; E)</td><td>Tenant query for <code>acme_maritime</code> overdue freight invoices</td><td>AST tenant filter + numeric NLI check + HTTP 202 trace.</td></tr>
+    <tr><td><b>6</b></td><td>Guardrail (V &rarr; S &rarr; E)</td><td>Attempt to select sensitive column <code>tax_ref_no</code></td><td>Blocked at AST layer, refused cleanly, logged in EvalGrid.</td></tr>
+    <tr><td><b>7</b></td><td>Async (E)</td><td>EvalGrid background worker grades queued VeriLoop traces</td><td>Zero user-facing latency added for QA scoring.</td></tr>
+    <tr><td><b>8</b></td><td>Loop Closure (E)</td><td>Low-scoring traces promoted to <code>ds-synthetic-edge-cases</code> + drift status</td><td>Real production edge cases become regression tests.</td></tr>
+  </table>
+
+  <h2>6. Repeatable Demo: What Mutates &amp; How to Reset</h2>
+  <table>
+    <tr><th>Service</th><th>State Persisted on Run #1</th><th>Effect on Run #2 Without Reset</th><th>Reset Action</th></tr>
+    <tr><td><b>EvalGrid</b></td><td><code>eval_results</code>, <code>ab_runs</code>, <code>drift_alerts</code>, <code>ds-synthetic-edge-cases</code></td><td><code>created_now</code> becomes 0 due to vector dedup; older traces stay visible.</td><td><code>--soft</code> clears demo rows &amp; JSON reports.</td></tr>
+    <tr><td><b>SchemaPulse</b></td><td>Context cache, <code>sandbox_audit_logs</code>, optional DDL column <code>reviewer_note</code></td><td><code>cache_hit=true</code>; repeating identical <code>ADD COLUMN</code> fails.</td><td><code>--soft</code> clears logs &amp; drops <code>reviewer_note</code>.</td></tr>
+    <tr><td><b>VeriLoop</b></td><td><code>auto_learned</code> / <code>evalgrid_feedback</code> rules &amp; raised thresholds in RAM</td><td>Skips retry loop; before/after threshold jump disappears.</td><td><code>--soft</code> deletes learned rules; restart resets RAM.</td></tr>
+    <tr><td><b>Milvus (opt.)</b></td><td>Indexed collections (<code>evalgrid_golden_cases</code>, etc.)</td><td>Existing vectors persist across local restarts.</td><td>Add <code>--milvus</code> to drop &amp; rebuild collections.</td></tr>
+  </table>
+  <pre># Soft reset (~2s, keeps downloaded datasets) | Hard reset (~15s, wipes SQLite &amp; re-seeds)
+.\scripts\reset-demo.ps1 -Mode soft   # Bash: ./scripts/reset-demo.sh --soft
+.\scripts\reset-demo.ps1 -Mode hard   # Bash: ./scripts/reset-demo.sh --hard</pre>
+
+  <div class="callout green">
+    <b>Milvus Port Reminder:</b> Port <code>9091</code> is HTTP <code>/healthz</code>. Port <code>19530</code> is the gRPC data port required by <code>pymilvus</code>. Set <code>MILVUS_MODE=auto</code> to try a shared server and fall back to local cosine vectors if offline.
+  </div>
+
+  <div class="footer"><span>ESV Stack &bull; Page 2 of 3</span><span>LLM Failover, 8-Act Demo &amp; Reset Guide</span></div>
+</div>
+
+<!-- PAGE 3: AUDIENCE Q&A CHEAT SHEET -->
+<div class="page">
+  <h2>7. Audience &amp; Reviewer Q&amp;A Cheat Sheet</h2>
+  <table>
+    <tr><th style="width:26%">Question</th><th style="width:46%">15-Second Answer</th><th style="width:28%">Where to Show Proof</th></tr>
+    <tr><td><b>Why 3 separate repos?</b></td><td>Mirrors the ELK Stack: separate teams own QA evals, DB safety, and RAG runtime. Each installs and scales alone.</td><td>Acts 1&ndash;3 + 3 standalone GitHub repos</td></tr>
+    <tr><td><b>What if one service dies?</b></td><td>Short timeouts + graceful degradation. VeriLoop falls back to local stores if SchemaPulse or EvalGrid are offline.</td><td>Stop a companion; <code>/query</code> still succeeds</td></tr>
+    <tr><td><b>Why not let LLMs query Postgres directly?</b></td><td>Cryptic column names cause hallucinated SQL, cross-tenant/PII leaks, and heavy unbounded scans locking production.</td><td>Act 2 (<code>DROP TABLE</code>) &amp; Act 6 (<code>tax_ref_no</code>)</td></tr>
+    <tr><td><b>How is tenant isolation enforced?</b></td><td>Defense in depth: <code>sqlglot</code> AST rewriting injects <code>WHERE tenant_id</code> + <code>LIMIT</code>, backed by Postgres RLS in Docker.</td><td><code>POST /tenants/verify-isolation</code></td></tr>
+    <tr><td><b>Why PgBouncer, Timescale, Yugabyte &amp; Milvus?</b></td><td>Pooling bursty agents, fast time-series drift queries, distributed SQL rules, and scalable vector HNSW search.</td><td>Local mode swaps all for SQLite cleanly</td></tr>
+    <tr><td><b>How does VeriLoop stop hallucinations?</b></td><td>Sentence-level NLI auditor verifies numbers (comma-normalized), named entities, and negations; refuses when unsupported.</td><td>Act 3 (<code>/verify</code> rejects wrong Nobel field)</td></tr>
+    <tr><td><b>What is "Thinking Updation"?</b></td><td>LangGraph System-2 retry rewrites weak queries, re-fetches broader evidence, and persists recovered rules for future runs.</td><td>VeriLoop UI Thinking Trace + Rules tab</td></tr>
+    <tr><td><b>EvalGrid faithfulness vs VeriLoop NLI?</b></td><td>VeriLoop is the real-time bouncer in the request path. EvalGrid is the async/offline QA lab adding zero latency.</td><td>Act 5 (<code>202</code>) &amp; Act 7 (async scores)</td></tr>
+    <tr><td><b>Why send <code>reasoning_effort=none</code>?</b></td><td>Prevents thinking-capable vLLM/llama.cpp models from burning short token caps on reasoning and returning empty content.</td><td><code>docs/05-llm-fallback-and-infrastructure.md</code></td></tr>
+    <tr><td><b>Why keep A/B runs pinned?</b></td><td>Scientific integrity: silently failing over Variant A to Variant B would corrupt leaderboard scores.</td><td><code>EvalGrid/src/evalgrid/llm/adapter.py</code></td></tr>
+    <tr><td><b>How do RBAC &amp; audit logs work?</b></td><td><code>bcrypt</code> + <code>PyJWT</code> (admin vs viewer) protects mutations; structured JSON logs track every <code>llm.adapted</code> change.</td><td><code>GET /logs</code>, <code>GET /metrics</code>, <code>401/403</code> tests</td></tr>
+    <tr><td><b>How to repeat the demo cleanly?</b></td><td>Run <code>reset-demo</code> with <code>--soft</code> (keeps seed data) or <code>--hard</code> (clean rebuild), or pass fresh prompts/tenant IDs.</td><td><code>docs/04-repeatable-demo-and-reset-guide.md</code></td></tr>
+  </table>
+
+  <h2>8. Open-Source Structure &amp; Quality Checklist</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>Community Files</h3>
+      <p>MIT <code>LICENSE</code>, <code>CONTRIBUTING.md</code>, <code>CODE_OF_CONDUCT.md</code>, <code>SECURITY.md</code>, <code>CHANGELOG.md</code>, Issue &amp; PR templates.</p>
+    </div>
+    <div class="card">
+      <h3>Automated CI Guards</h3>
+      <p><code>.github/workflows/ci.yml</code> checks Python syntax, Bash syntax, required assets, zero hardcoded paths, zero private LAN IPs, and zero emojis.</p>
+    </div>
+    <div class="card">
+      <h3>Verified Test Baselines</h3>
+      <p><b>EvalGrid:</b> 5 pytest + ruff clean<br/><b>SchemaPulse:</b> 8 pytest + ruff clean<br/><b>VeriLoop:</b> 27 pytest + ruff clean</p>
+    </div>
+  </div>
+
+  <h2>9. Production Scaling Notes</h2>
+  <table>
+    <tr><th>Concern</th><th>Built-In Production Mechanism</th></tr>
+    <tr><td><b>Zero-Downtime Migrations</b></td><td>SchemaPulse blocks locking <code>ALTER COLUMN TYPE</code>, rewrites blocking indexes to <code>CONCURRENTLY</code>, enforces <code>lock_timeout</code>.</td></tr>
+    <tr><td><b>Observability Profiles</b></td><td>Prometheus + Grafana metrics, Langfuse LLM traces, and Logstash &rarr; Elasticsearch &rarr; Kibana (ELK) Docker profiles.</td></tr>
+    <tr><td><b>Security Hygiene</b></td><td>No secrets committed; <code>.env</code> gitignored; primary <code>LLM_API_KEY</code> isolated from fallbacks; rotate default demo credentials in prod.</td></tr>
+  </table>
+
+  <div class="footer"><span>ESV Stack &bull; Page 3 of 3</span><span>Q&amp;A Cheat Sheet &amp; Production Notes</span></div>
+</div>
+
+</body>
+</html>

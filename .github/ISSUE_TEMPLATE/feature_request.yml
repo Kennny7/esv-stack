@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new demo scenario, diagram, script improvement, or integration guide.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the improvement and which audience or workflow benefits.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Share draft commands, doc structure, or architecture flow if available.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Affected Repositories
+      placeholder: "esv-stack only / also requires changes in evalgrid, schemapulse, or veriloop"

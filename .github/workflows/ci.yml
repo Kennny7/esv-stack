@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  hygiene-and-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python scripts
+        run: python -m py_compile scripts/run_full_demo.py scripts/reset_demo.py
+
+      - name: Check shell script syntax
+        run: |
+          bash -n scripts/clone-stack.sh
+          bash -n scripts/start-demo.sh
+          bash -n scripts/stop-demo.sh
+          bash -n scripts/reset-demo.sh
+
+      - name: Verify required branding, OSS files, and presentations exist
+        run: |
+          for f in \
+            LICENSE CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md .env.example \
+            assets/esv-stack-banner.svg assets/esv-stack-icon.svg \
+            assets/evalgrid-icon.svg assets/schemapulse-icon.svg assets/veriloop-icon.svg \
+            docs/index.md docs/01-visual-architecture-and-how-it-works.md \
+            docs/02-live-demo-playbook.md docs/03-audience-qa-handbook.md \
+            docs/04-repeatable-demo-and-reset-guide.md docs/05-llm-fallback-and-infrastructure.md \
+            presentation/esv_stack_guide.html presentation/esv_stack_guide.pdf presentation/esv_stack_deck.pptx; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+
+      - name: Guard against hardcoded local paths, private LAN IPs, and emojis
+        run: |
+          python - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          text_exts = {".md", ".py", ".ps1", ".sh", ".yml", ".yaml", ".svg", ".html", ".example"}
+          path_pat = re.compile(r"([A-Za-z]:\\Users\\|/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/)")
+          lan_pat = re.compile(r"\b10\.210\.\d+\.\d+\b")
+          emoji_pat = re.compile(r"[\U0001F300-\U0001FAFF\U00002700-\U000027BF\U0001F1E6-\U0001F1FF]")
+
+          errors = []
+          for p in Path(".").rglob("*"):
+              if not p.is_file():
+                  continue
+              if ".git" in p.parts or "logs" in p.parts or p.name == ".env":
+                  continue
+              if p.name == "ci.yml":
+                  continue
+              if p.suffix.lower() not in text_exts and p.name != ".env.example":
+                  continue
+              content = p.read_text(encoding="utf-8", errors="ignore")
+              if path_pat.search(content):
+                  errors.append(f"Hardcoded user path in {p}")
+              if lan_pat.search(content):
+                  errors.append(f"Private LAN IP in {p}")
+              if emoji_pat.search(content):
+                  errors.append(f"Emoji character in {p}")
+
+          if errors:
+              for e in errors:
+                  print(e)
+              sys.exit(1)
+          print("Hygiene check passed: zero hardcoded paths, zero private LAN IPs, zero emojis.")
+          PY
