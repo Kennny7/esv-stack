@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ## [0.1.0] - 2026-12-18
 
 ### Added
-- Rebranded and restructured the integrated demonstration kit into **ESV Stack** (`esv-stack`), an ELK-stack-style umbrella repository connecting **EvalGrid**, **SchemaPulse**, and **VeriLoop**.
+- Rebranded and restructured the integrated demonstration kit into **ESV Stack** (`esv-stack`), a modular umbrella repository connecting **EvalGrid**, **SchemaPulse**, and **VeriLoop**.
 - Custom minimalist SVG branding: hero banner, stack icon, individual service icons (`EvalGrid`, `SchemaPulse`, `VeriLoop`), and offline-safe clickable navigation badges.
 - Zero-emoji, portable documentation with expandable `<details>` Mermaid flowcharts, sequence diagrams, block diagrams, and workspace directory trees:
   - `docs/index.md`
