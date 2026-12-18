@@ -4,7 +4,7 @@
 
 # ESV Stack
 
-**Three standalone AI engineering microservices that snap together into one closed-loop production platform — modeled like the ELK Stack.**
+**Three standalone AI engineering microservices that snap together into one closed-loop production platform.**
 
 <p>
   <a href="https://github.com/Kennny7/evalgrid"><img src="assets/badges/evalgrid.svg" alt="EvalGrid Repository" /></a>
@@ -22,7 +22,7 @@
 
 ---
 
-Just as engineers talk about the **ELK Stack** (Elasticsearch, Logstash, Kibana) even though each project is built and run independently, the **ESV Stack** combines three separate open-source repositories that work **100% alone** or **together in a self-improving feedback loop**:
+The **ESV Stack** brings together three separate open-source repositories that work **100% independently** or **together in a self-improving feedback loop**:
 
 - **EvalGrid (E)** measures quality, detects drift, compares models side-by-side, and pushes tightened guardrails downstream.
 - **SchemaPulse (S)** protects production PostgreSQL databases, translates cryptic legacy schemas, enforces tenant isolation, and sandboxes every AI-generated SQL query.
